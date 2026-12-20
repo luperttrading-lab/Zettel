@@ -11,24 +11,21 @@ Zustimmungsfloskeln, unbequeme Wahrheit zuerst).
 ## Kostenanzeige am Ende jeder Antwort – Pflicht
 
 Der Auftraggeber will nach **jeder** Antwort wissen, was sie gekostet hat. Ablauf: **erst**
-`python3 tools/kostentabelle.py` ausführen, dann dessen Ausgabe **wörtlich** als letzten Block der
-Antwort setzen. Nicht umformatieren, nicht schätzen, nichts danach anhängen. Sieht so aus:
+`python3 tools/kosten.py` ausführen, dann dessen Ausgabe **wörtlich** als letzte Zeile der Antwort
+setzen. Nicht umformatieren, nicht schätzen, nichts danach anhängen. Sieht so aus:
 
 ```
-| 08.09. 19:38 | Claude |
-|---|---:|
-| diese Frage | 0,30 $ |
-| heute | 33,66 $ |
-| dieser Chat | 303,35 $ |
+<sub>20.12. 21:14 Uhr · Frage 0,32 · heute 10,24 · ges. 87,46 $</sub>
 ```
 
-Maßgeblich ist **`docs/KOSTENTABELLE.md`** (Stand 8.9.2026). Sie ersetzt die frühere einzeilige
-Fassung `docs/KOSTENZEILE.md` und alle älteren Anweisungen aus dem Chatverlauf. Dort stehen auch die
-Preise je Modell, die Cache-Falle (Stunden-Cache kostet beim Schreiben doppelt) und die Regeln zum
-Eintragen fremder Dienste in `tools/fremdkosten.json` – für jeden Dienstnamen dort entsteht eine
-eigene Spalte. Werkzeuge, die Geld kosten, tragen ihre Kosten **selbst** ein (Vorbild:
-`tools/gen_image.mjs`); ein fehlender Betrag wird als `"usd": null` festgehalten und in der Tabelle
-mit `?` hinter dem Dienstnamen angezeigt.
+**Eine Zeile, keine Tabelle** – so hält der Auftraggeber es in allen Projekten (entschieden am
+20.12.2026). `tools/kostentabelle.py` mit der Tabellenform bleibt liegen und wird nur auf
+ausdrücklichen Wunsch benutzt; `docs/KOSTENTABELLE.md` beschreibt sie.
+
+Hintergrund in `docs/KOSTENTABELLE.md`: Preise je Modell, die Cache-Falle (Stunden-Cache kostet beim
+Schreiben doppelt) und die Regeln zum Eintragen fremder Dienste in `tools/fremdkosten.json`.
+Werkzeuge, die Geld kosten, tragen ihre Kosten **selbst** ein (Vorbild: `tools/gen_image.mjs`); ein
+fehlender Betrag wird als `"usd": null` festgehalten.
 
 ## Nachricht aufs Handy
 
