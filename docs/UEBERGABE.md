@@ -71,6 +71,15 @@ satori + resvg). Ein handgeschriebener Notizzettel wird als Sperrbildschirm-Bild
   Bilder. Widgets kann keine Kurzbefehl-Aktion setzen. Die Aktion verlangt einen Sperrbildschirm im Modus
   „Foto“, nicht „Fotoshuffle“.
 
+- **Schritt 2 lässt sich nicht automatisieren** (am 25.12.2026 mit iOS 27 am Gerät geprüft). Der Auslöser
+  „App wird geschlossen“ (Kurzbefehle → + → Automation → Apps → App) wäre der richtige: iOS startet den
+  Kurzbefehl dann selbst, ohne dass die Kurzbefehle-App aufspringt. Die App-Liste dort enthält aber nur Apps aus
+  dem App Store. Auf dem Bildschirmfoto folgt auf „ZDF“ direkt „Zoom“, „Zettel“ fehlt, obwohl die Web-App
+  installiert ist. Kürzester Weg bleibt: Kurzbefehl auf „Auf Rückseite tippen“ legen. [Sicher für iOS 27]
+- **Kein direkter Weg auf den Sperrbildschirm** (Stand 25.12.2026): Web-Apps bekommen weiterhin keine Widgets und
+  keine Live-Aktivitäten. Sperrbildschirm-Widgets, auch die der Claude-App, fassen höchstens drei kurze Zeilen in
+  einer Farbe. Den ganzen Zettel zeigt nur das Hintergrundbild; echte Apps wie DailyWall machen es genauso.
+
 Die Einrichtungsanleitung in der App (`<details class="setup">`) beschreibt seit 1.35.2 genau diese drei
 Handgriffe beim ersten Mal. Mehr lässt sich am Erstlauf nicht glätten.
 
