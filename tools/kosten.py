@@ -14,7 +14,7 @@ Zwei Feinheiten, die leicht falsch gemacht werden:
  2. „Letzte Frage" = alle Antworten ab dem letzten ECHTEN Nutzerbeitrag; Werkzeugergebnisse
     stehen im Protokoll ebenfalls als `user`, zählen aber nicht als Frage.
 """
-import json, os, glob, collections, datetime, sys
+import json, os, glob, collections, datetime, sys, zoneinfo
 
 # $ je Million Token: Eingabe, Ausgabe, Cache schreiben (1 h / 5 min), Cache lesen
 PREISE = {
@@ -24,7 +24,8 @@ PREISE = {
     'claude-haiku-4-5': (1,   5,  2.0,  1.25, 0.1),
 }
 STD = (5, 25, 10.0, 6.25, 0.5)                  # Rückfall für unbekannte Modelle
-TZ = 2                                          # Stunden Abstand zu UTC (Sommerzeit); im Winter 1
+# Stunden Abstand zu UTC; stellt sich selbst auf Sommer- und Winterzeit um
+TZ = int(datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Berlin')).utcoffset().total_seconds() // 3600)
 TTL5 = '--ttl5' in sys.argv                     # Standard: 1-Stunden-Cache, so läuft diese Umgebung
 
 base = os.path.expanduser('~/.claude/projects')

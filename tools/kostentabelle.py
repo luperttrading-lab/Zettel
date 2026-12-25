@@ -25,7 +25,7 @@ Zwei Feinheiten, die leicht falsch gemacht werden:
     "human"` – die Heuristik über die Blocktypen zählte am 9.9.2026 eine Runde mit 87 Antworten als
     8 und meldete 1,31 $ statt 14,91 $ (Faktor 11), weil dazwischen vier Bilder angesehen wurden.
 """
-import json, os, glob, collections, datetime, sys
+import json, os, glob, collections, datetime, sys, zoneinfo
 
 # $ je Million Token: Eingabe, Ausgabe, Cache schreiben (1 h / 5 min), Cache lesen
 PREISE = {
@@ -35,7 +35,8 @@ PREISE = {
     'claude-haiku-4-5': (1,   5,  2.0,  1.25, 0.1),
 }
 STD  = (5, 25, 10.0, 6.25, 0.5)                 # Rückfall für unbekannte Modelle
-TZ   = 2                                        # Stunden Abstand zu UTC (Sommerzeit); im Winter 1
+# Stunden Abstand zu UTC; stellt sich selbst auf Sommer- und Winterzeit um
+TZ = int(datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Berlin')).utcoffset().total_seconds() // 3600)
 TTL5 = '--ttl5' in sys.argv                     # Standard: 1-Stunden-Cache, so läuft diese Umgebung
 
 base = os.path.expanduser('~/.claude/projects')
